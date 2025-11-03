@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: kokoro-tts-worker
+    env: python
+    plan: starter    # CPU only
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "python worker_tts.py"
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: true
